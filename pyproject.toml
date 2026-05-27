@@ -49,7 +49,7 @@ ignore = ["E501", "C901"]
 quote-style = "double"
 
 [tool.hatch.build]
-only-include = ["server.py"]
+only-include = ["server"]
 
 [project.scripts]
-writing-tools-mcp = "server:main"
+writing-tools-mcp = "server.__main__:main"
