@@ -12,7 +12,7 @@ __all__ = [
 def initialize_models(config):
     """Initialize model managers with configuration (lazy loading)."""
     spacy_config = config.get("spacy", {})
-    gpt2_config = config.get("gpt2", {})
+    gpt2_config = config.get("perplexity", {})
 
     spacy_manager = SpacyManager(model_name=spacy_config.get("model_name", "en_core_web_sm"))
     gpt2_manager = GPT2Manager(gpt2_config)
