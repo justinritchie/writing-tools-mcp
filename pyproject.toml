@@ -24,6 +24,13 @@ dependencies = [
     "torch>=2.0.0,<3",
     "pyyaml>=6.0,<7",
     "numpy>=1.24.0,<3",
+    # spaCy pipeline model. Declared here as a direct wheel URL, NOT left to
+    # `python -m spacy download` in build.sh, because that installs a package uv
+    # does not know about — so the next `uv sync` PRUNES it and every tool that
+    # calls get_analyzers() dies with OSError [E050] Can't find model
+    # 'en_core_web_sm'. list_tools still answers, which makes it look like the
+    # server is healthy. Keep the version aligned with the spacy pin above.
+    "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
 
 [project.optional-dependencies]
@@ -47,6 +54,11 @@ ignore = ["E501", "C901"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.hatch.metadata]
+# Required for the en_core_web_sm direct wheel URL in [project.dependencies].
+# Without it hatchling refuses to build this project and `uv sync` fails.
+allow-direct-references = true
 
 [tool.hatch.build]
 only-include = ["server"]
